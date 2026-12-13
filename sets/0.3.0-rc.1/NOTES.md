@@ -1,0 +1,31 @@
+# Patch set: 0.3.0-rc.1
+
+Covers `@deepseek-ai/dsh` 0.3.0-rc.1.
+
+Verified 2026-12-13 against the published tarball of
+`@deepseek-ai/dsh-host-authentication-token@0.3.0-rc.1`: the
+`processLaunchToken()` body is byte-identical to the 0.2.x line (hash
+`bfac8f5e8432`). `@deepseek-ai/dsh-client-connection@0.3.0-rc.1` no longer
+contains the function at all, so there is exactly one place to patch per
+install.
+
+| item | value |
+|---|---|
+| file | `dsh-host-authentication-token/lib/index.js` |
+| function anchor | `function processLaunchToken(owner) {` |
+| block anchor | `const created = encodeBase64Url(randomBytes(SECRET_BYTES));` + `PROCESS_LAUNCH_TOKENS.set(owner, created);` |
+| marker | `/* dsh-web-fixed-token: … */` line inside `patched` |
+
+Upstream provides no configuration for this value in this release: the plugin
+`Config` only has `cookieMaxAgeDays`, `browserLogout`, `logoutRealm` and
+`logoutCloseTimeoutMs`, and the package reads no environment variable. Hence the
+text rewrite.
+
+`BrowserAuth.create()` calls `processLaunchToken(processOwner)` once; the token
+is then used by `authenticatedUrl()` (the printed `?token=` URL) and by
+`tokenMatches()` for `/?token=` and `/connect`. A configured token must not
+contain whitespace; `[A-Za-z0-9_-]` is the safe alphabet.
+
+Alpha builds (0.2.3-alpha.*, 0.3.0-alpha.1) are intentionally not covered. They
+were checked and use the same file and anchors, so extending coverage later only
+needs the version added to `manifest.json`.

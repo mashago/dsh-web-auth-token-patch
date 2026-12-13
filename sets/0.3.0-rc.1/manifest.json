@@ -1,0 +1,5 @@
+{
+  "versions": ["0.3.0-rc.1"],
+  "default": true,
+  "notes": "Provider era: processLaunchToken() lives in dsh-host-authentication-token/lib/index.js. Verified 2026-12-13 against the published tarball; same function and both statement anchors as the 0.2.x sets, different file."
+}

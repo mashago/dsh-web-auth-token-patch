@@ -1,0 +1,17 @@
+{
+  "versions": [
+    "0.2.0-rc.1",
+    "0.2.0-rc.2",
+    "0.2.1-rc.1",
+    "0.2.1-rc.2",
+    "0.2.1-rc.3",
+    "0.2.1-rc.4",
+    "0.2.1-rc.5",
+    "0.2.2-rc.1",
+    "0.2.2-rc.2",
+    "0.2.2-rc.3",
+    "0.2.2-rc.4",
+    "0.2.2-rc.5"
+  ],
+  "notes": "Client-connection era: processLaunchToken() is compiled into dsh-client-connection/lib/index.js. Anchors and both blocks verified byte-identical across all twelve 0.2.x rc builds on 2026-12-13. Alpha builds are not covered."
+}
