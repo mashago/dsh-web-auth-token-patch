@@ -1,4 +1,4 @@
-# dsh-web-token-patch
+# dsh-web-auth-token-patch
 
 Fix `dsh web` so its launch URL stops changing.
 
@@ -13,7 +13,7 @@ Fix `dsh web` so its launch URL stops changing.
 dsh 还在 pre-stable，这段代码的**位置**随版本变过（函数体本身没变）。所以补丁按 dsh 版本拆成独立的 set：
 
 ```
-dsh-web-token-patch/
+dsh-web-auth-token-patch/
 ├── patch.mjs                  # CLI：list / status / apply / revert
 ├── lib/
 │   ├── common.mjs             # 定位 dsh 安装、解析目标文件
@@ -33,16 +33,16 @@ set 里只有**文本**：哪个文件、函数锚点、`original` / `patched` /
 | set | dsh 版本 | 目标文件 |
 |---|---|---|
 | `0.2.0-rc.1` | 0.2.0-rc.1、0.2.0-rc.2、0.2.1-rc.1 … rc.5、0.2.2-rc.1 … rc.5（共 12 个） | `dsh-client-connection/lib/index.js` |
-| `0.3.0-rc.1` | 0.3.0-rc.1 | `dsh-host-authentication-token/lib/index.js` |
+| `0.3.0-rc.1` | 0.3.0-rc.1 … rc.3（共 3 个） | `dsh-host-authentication-token/lib/index.js` |
 
-分组依据：`processLaunchToken()` 从 0.2.0-rc.1 到 0.3.0-rc.1 函数体逐字节相同，只有所在包变过（上游 `71753fdf91` 把 `BrowserAuth` 搬进了 `dsh-host-authentication-token`）。所以按"代码在哪"分了两代，每代一个 set；同代版本只加 `versions` 一行。核对记录见各 set 的 `NOTES.md`。
+分组依据：`processLaunchToken()` 从 0.2.0-rc.1 到 0.3.0-rc.3 函数体逐字节相同，只有所在包变过（上游 `71753fdf91` 把 `BrowserAuth` 搬进了 `dsh-host-authentication-token`）。所以按"代码在哪"分了两代，每代一个 set；同代版本只加 `versions` 一行。核对记录见各 set 的 `NOTES.md`。
 
 alpha 版本（0.1.x、0.2.x-alpha、0.2.3-alpha.*、0.3.0-alpha.1）不在覆盖范围内：`status`/`apply` 会直接报 `no patch set`，需要时临时用 `DSH_REWRITE_FALLBACK=1` 试探，或把版本号加进对应 manifest。
 
 ## 用法
 
 ```bash
-cd dsh-web-token-patch
+cd dsh-web-auth-token-patch
 
 node patch.mjs list              # 看有哪些 set、各自覆盖哪些版本
 node patch.mjs status            # 看当前是 original / patched / unknown
@@ -139,7 +139,7 @@ console.log(s.slice(i, s.indexOf("\n}", i)+2))' <目标文件>
 `revert` 报 `unknown`（比如手动改过这个文件），最干净的做法是重装同版本：
 
 ```bash
-npm i -g @deepseek-ai/dsh@<version>      # 当前 npm latest 是 0.2.2-rc.5，0.3 线在 next 标签
+npm i -g @deepseek-ai/dsh@<version>      # 当前 npm latest 是 0.3.0-rc.3
 ```
 
 ## 兼容

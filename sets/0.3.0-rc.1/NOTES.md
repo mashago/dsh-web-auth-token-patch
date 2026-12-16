@@ -1,13 +1,15 @@
 # Patch set: 0.3.0-rc.1
 
-Covers `@deepseek-ai/dsh` 0.3.0-rc.1.
+Covers `@deepseek-ai/dsh` 0.3.0-rc.1, 0.3.0-rc.2 and 0.3.0-rc.3.
 
-Verified 2026-12-13 against the published tarball of
-`@deepseek-ai/dsh-host-authentication-token@0.3.0-rc.1`: the
-`processLaunchToken()` body is byte-identical to the 0.2.x line (hash
-`bfac8f5e8432`). `@deepseek-ai/dsh-client-connection@0.3.0-rc.1` no longer
-contains the function at all, so there is exactly one place to patch per
-install.
+Verified against the published tarballs of
+`@deepseek-ai/dsh-host-authentication-token` at every one of those versions:
+the `processLaunchToken()` body is byte-identical to the 0.2.x line (function
+body hash `bfac8f5e8432`) in all three. rc.1 was checked 2026-12-13; rc.2 and
+rc.3 were checked 2026-12-16, each pulled in by the same-versioned
+`dsh-web-app@<v>` → `dsh-host-authentication-token@<v>` dependency.
+`@deepseek-ai/dsh-client-connection@0.3.0-rc.1` no longer contains the function
+at all, so there is exactly one place to patch per install.
 
 | item | value |
 |---|---|

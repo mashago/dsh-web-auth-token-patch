@@ -1,5 +1,5 @@
 {
-  "versions": ["0.3.0-rc.1"],
+  "versions": ["0.3.0-rc.1", "0.3.0-rc.2", "0.3.0-rc.3"],
   "default": true,
-  "notes": "Provider era: processLaunchToken() lives in dsh-host-authentication-token/lib/index.js. Verified 2026-12-13 against the published tarball; same function and both statement anchors as the 0.2.x sets, different file."
+  "notes": "Provider era: processLaunchToken() lives in dsh-host-authentication-token/lib/index.js. Function body and both statement anchors are byte-identical across 0.3.0-rc.1 .. rc.3 (checked 2026-12-16 against the published tarballs); same function as the 0.2.x sets, different file."
 }
